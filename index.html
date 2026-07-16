@@ -108,7 +108,7 @@
         #syncStatus { font-size: 0.85rem; color: #000; position: fixed; bottom: 10px; right: 20px; z-index: 1000; font-weight: 800; background: rgba(255,255,255,0.9); padding: 6px 12px; border: 1px solid #CBD5E1; border-radius: 6px; }
     </style>
 </head>
-<body onclick="checkClickOutside(event)" onload="startSystem()">
+<body onload="startSystem()">
 <div id="toast-container"></div>
 
 <div id="deviceLockOverlay">
@@ -466,7 +466,6 @@
     function openPasswordModal() { document.getElementById('loginOverlay').style.display = 'none'; document.getElementById('passwordOverlay').style.display = 'flex'; document.getElementById('changeUser').value = document.getElementById('loginUser').value; }
     function closePasswordModal() { document.getElementById('passwordOverlay').style.display = 'none'; document.getElementById('loginOverlay').style.display = 'flex'; }
     function updateMonthDropdown(ms, cv) { const sel = document.getElementById('monthSelector'); sel.innerHTML = ""; ms.forEach(m => { let o = document.createElement('option'); o.value = o.text = m; if (m === cv) o.selected = true; sel.appendChild(o); }); }
-    function checkClickOutside(e) { if (!e.target.closest('#dataTable') && !e.target.closest('.form-section')) deselect(); }
     function toggleSort() { sortDescending = !sortDescending; syncFromServer(true); }
     function clearDateFilter() { document.getElementById("filterDateFrom").value=""; document.getElementById("filterDateTo").value=""; applyFilters(); }
     function exportExcel() { let csv = []; let rows = document.querySelectorAll("#dataTable tr"); for (let r of rows) { if (r.style.display !== "none") { let cols = Array.from(r.querySelectorAll("th, td")).map(c => '"' + c.innerText.replace(/"/g, '""') + '"'); csv.push(cols.join(",")); } } let b = new Blob(["\uFEFF" + csv.join("\r\n")], { type: 'text/csv;charset=utf-8;' }); let url = URL.createObjectURL(b); let a = document.createElement("a"); a.href = url; a.download = "STRIKE_CASINO_LOG.csv"; a.click(); }
